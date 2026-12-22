@@ -21,6 +21,27 @@ describe('markdownToHtml — link rendering', () => {
     expect(markdownToHtml('[doc](/docs/intro)')).toContain('href="/docs/intro"');
     expect(markdownToHtml('[anchor](#section)')).toContain('href="#section"');
   });
+
+  it('preserves underscores in citation URLs and formats link labels', () => {
+    const html = markdownToHtml(
+      '- [*first*](https://example.com/one_two_three/)\n- [second](https://example.com/four_five_six/)'
+    );
+    expect(html).toContain('href="https://example.com/one_two_three/"');
+    expect(html).toContain('href="https://example.com/four_five_six/"');
+    expect(html).toContain('<em>first</em></a>');
+  });
+
+  it('still rejects unsafe schemes when a link URL contains underscores', () => {
+    const html = markdownToHtml('[bad](javascript:one_two_three)');
+    expect(html).not.toContain('href');
+    expect(html).not.toContain('javascript:');
+    expect(html).toContain('bad');
+  });
+
+  it('preserves dollar signs in link destinations', () => {
+    const html = markdownToHtml('[price](https://example.com/$$/$&/one_two_three)');
+    expect(html).toContain('href="https://example.com/$$/$&amp;/one_two_three"');
+  });
 });
 
 describe('markdownToHtml — non-allowlisted link schemes', () => {

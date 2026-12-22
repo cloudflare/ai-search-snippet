@@ -100,6 +100,18 @@ export function markdownToHtml(markdown: string): string {
  */
 function processInlineMarkdown(text: string): string {
   let result = text;
+  const linkUrls: string[] = [];
+  let marker = '\u0000';
+  while (text.includes(marker)) marker += marker;
+
+  // Keep link destinations out of emphasis processing while leaving labels formatted.
+  result = result.replace(
+    /(\[[^\]]+\]\()([^)]+)(\))/g,
+    (_match, start: string, url: string, end: string) => {
+      const index = linkUrls.push(url) - 1;
+      return `${start}${marker}${index}${marker}${end}`;
+    }
+  );
 
   // Inline code (before other inline elements)
   result = result.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -115,6 +127,11 @@ function processInlineMarkdown(text: string): string {
   // Italic (*text* or _text_)
   result = result.replace(/\*(.+?)\*/g, '<em>$1</em>');
   result = result.replace(/_(.+?)_/g, '<em>$1</em>');
+
+  result = result.replace(
+    new RegExp(`${marker}(\\d+)${marker}`, 'g'),
+    (match, index: string) => linkUrls[Number(index)] ?? match
+  );
 
   // Links [text](url) — restrict the rendered anchor to an allowlisted
   // set of URL schemes (http, https, mailto, tel) plus relative URLs.
