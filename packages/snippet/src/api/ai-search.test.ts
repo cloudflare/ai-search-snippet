@@ -7,13 +7,19 @@ class MockDOMParser {
   parseFromString(input: string): Document {
     return {
       documentElement: {
-        textContent: input,
+        // The real DOMParser converts its argument to a string.
+        textContent: String(input),
       },
     } as Document;
   }
 }
 
-function createSearchResponse(): Response {
+function createSearchResponse(
+  metadata: Record<string, unknown> | null = {
+    title: 'Cloudflare Docs',
+    description: 'Everything about Cloudflare.',
+  }
+): Response {
   return new Response(
     JSON.stringify({
       success: true,
@@ -27,10 +33,7 @@ function createSearchResponse(): Response {
             item: {
               key: 'https://example.com/docs',
               timestamp: 1710000000,
-              metadata: {
-                title: 'Cloudflare Docs',
-                description: 'Everything about Cloudflare.',
-              },
+              metadata,
             },
             scoring_details: {
               vector_score: 0.9,
@@ -192,6 +195,18 @@ describe('AISearchClient request enrichment', () => {
         },
       },
     });
+  });
+
+  it.each([
+    ['no title', { description: 'Everything about Cloudflare.' }],
+    ['no metadata', null],
+  ])('returns an empty title for a result with %s', async (_name, metadata) => {
+    vi.stubGlobal('DOMParser', MockDOMParser);
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(createSearchResponse(metadata));
+
+    const [result] = await new AISearchClient('https://example.com/').search('cloudflare');
+
+    expect(result.title).toBe('');
   });
 
   it('applies request enrichment to searchStream requests', async () => {

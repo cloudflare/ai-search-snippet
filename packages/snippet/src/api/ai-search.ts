@@ -238,7 +238,9 @@ export class AISearchClient {
             ({
               type: 'result',
               id: chunk.id,
-              title: decodeHTMLEntities(chunk.item.metadata?.title),
+              title: chunk.item.metadata?.title
+                ? decodeHTMLEntities(chunk.item.metadata?.title)
+                : '',
               description: chunk.item.metadata?.description
                 ? decodeHTMLEntities(chunk.item.metadata?.description)
                 : '',
