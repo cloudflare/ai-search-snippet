@@ -7,12 +7,8 @@
 import type { AISearchClient } from '../api/ai-search.ts';
 import { StatsClient } from '../api/stats.ts';
 import { POWERED_BY_BRANDING } from '../constants.ts';
-import {
-  interpolate,
-  mergeTranslations,
-  parseTranslationsAttribute,
-  type Translations,
-} from '../i18n/index.ts';
+import { interpolate, mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
+import type { Translations } from '../i18n/index.ts';
 import { modalStyles } from '../styles/modal.ts';
 import { baseStyles } from '../styles/theme.ts';
 import type { SearchRequestOptions, SearchResult, SearchSnippetProps } from '../types/index.ts';
@@ -192,7 +188,7 @@ export class SearchModalSnippet extends HTMLElement {
     if (previousQuery && this.inputElement) {
       this.inputElement.value = previousQuery;
       if (previousQuery.trim().length > 0) {
-        this.performSearch(previousQuery.trim());
+        void this.performSearch(previousQuery.trim());
       }
     }
   }
@@ -255,7 +251,7 @@ export class SearchModalSnippet extends HTMLElement {
         throw new Error('request-options must be a JSON object');
       }
 
-      return parsedRequestOptions as SearchRequestOptions;
+      return parsedRequestOptions;
     } catch (error) {
       console.error('SearchModalSnippet: invalid request-options attribute', error);
       return undefined;
@@ -493,7 +489,7 @@ export class SearchModalSnippet extends HTMLElement {
       // If no result selected but there's a query, perform immediate search
       const query = this.inputElement?.value.trim();
       if (query && query.length > 0) {
-        this.performSearch(query);
+        void this.performSearch(query);
       }
       return;
     }
@@ -732,7 +728,7 @@ export class SearchModalSnippet extends HTMLElement {
       const target = e.target as Element | null;
       if (!target) return;
 
-      const favoriteButton = target.closest('.modal-favorite-button') as HTMLButtonElement | null;
+      const favoriteButton = target.closest<HTMLButtonElement>('.modal-favorite-button');
       if (favoriteButton) {
         const index = Number.parseInt(favoriteButton.dataset.favoriteIndex ?? '', 10);
         const result = this.results[index];
@@ -754,7 +750,7 @@ export class SearchModalSnippet extends HTMLElement {
         return;
       }
 
-      const item = target.closest('.modal-result-item') as HTMLElement | null;
+      const item = target.closest<HTMLElement>('.modal-result-item');
       if (item) {
         const href = item.getAttribute('href');
         if (href === '#') {

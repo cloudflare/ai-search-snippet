@@ -5,7 +5,8 @@
 
 import type { AISearchClient } from '../api/ai-search.ts';
 import { POWERED_BY_BRANDING } from '../constants.ts';
-import { mergeTranslations, parseTranslationsAttribute, type Translations } from '../i18n/index.ts';
+import { mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
+import type { Translations } from '../i18n/index.ts';
 import { chatStyles } from '../styles/chat.ts';
 import { baseStyles } from '../styles/theme.ts';
 import type { SearchSnippetProps } from '../types/index.ts';
@@ -183,7 +184,7 @@ export class ChatPageSnippet extends HTMLElement {
     // not discard it. If no chat view exists yet (e.g. missing api-url),
     // fall through to a plain re-render.
     const previousChatContent = this.chatView
-      ? (this.shadow.querySelector('.container') as HTMLElement | null)
+      ? this.shadow.querySelector<HTMLElement>('.container')
       : null;
     if (previousChatContent?.parentNode) {
       previousChatContent.parentNode.removeChild(previousChatContent);
@@ -193,7 +194,7 @@ export class ChatPageSnippet extends HTMLElement {
     this.attachEventListeners();
     this.renderChatList();
 
-    const newChatSlot = this.shadow.querySelector('.chat-page-content') as HTMLElement | null;
+    const newChatSlot = this.shadow.querySelector<HTMLElement>('.chat-page-content');
     if (this.chatView && previousChatContent && newChatSlot) {
       // Replace the freshly-rendered empty `.container` with the preserved one.
       const placeholder = newChatSlot.querySelector('.container');
@@ -685,14 +686,14 @@ export class ChatPageSnippet extends HTMLElement {
   }
 
   private generateSessionId(): string {
-    return `session_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    return `session_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
   }
 
   private loadSessions(): void {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        this.sessions = JSON.parse(stored);
+        this.sessions = JSON.parse(stored) as ChatSession[];
         // Sort by updatedAt descending
         this.sessions.sort((a, b) => b.updatedAt - a.updatedAt);
       }

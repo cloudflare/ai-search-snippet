@@ -6,12 +6,8 @@
 import type { AISearchClient } from '../api/ai-search.ts';
 import { StatsClient } from '../api/stats.ts';
 import { POWERED_BY_BRANDING } from '../constants.ts';
-import {
-  interpolate,
-  mergeTranslations,
-  parseTranslationsAttribute,
-  type Translations,
-} from '../i18n/index.ts';
+import { interpolate, mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
+import type { Translations } from '../i18n/index.ts';
 import { searchStyles } from '../styles/search.ts';
 import { baseStyles } from '../styles/theme.ts';
 import type { SearchRequestOptions, SearchResult, SearchSnippetProps } from '../types/index.ts';
@@ -145,7 +141,7 @@ export class SearchBarSnippet extends HTMLElement {
       this.inputElement.value = previousQuery;
       // Re-run immediately so the results area isn't left in the empty state.
       if (previousQuery.trim().length > 0) {
-        this.performSearch(previousQuery.trim());
+        void this.performSearch(previousQuery.trim());
       }
     }
   }
@@ -207,7 +203,7 @@ export class SearchBarSnippet extends HTMLElement {
         throw new Error('request-options must be a JSON object');
       }
 
-      return parsedRequestOptions as SearchRequestOptions;
+      return parsedRequestOptions;
     } catch (error) {
       console.error('SearchBarSnippet: invalid request-options attribute', error);
       return undefined;
@@ -326,7 +322,7 @@ export class SearchBarSnippet extends HTMLElement {
       if (e.key === 'Enter') {
         const query = (e.target as HTMLInputElement).value.trim();
         if (query.length > 0) {
-          this.performSearch(query);
+          void this.performSearch(query);
         }
       }
     };
@@ -344,7 +340,7 @@ export class SearchBarSnippet extends HTMLElement {
       this.handleSearchButtonClick = () => {
         const query = this.inputElement?.value.trim() || '';
         if (query.length > 0) {
-          this.performSearch(query);
+          void this.performSearch(query);
         }
       };
       this.searchButton.addEventListener('click', this.handleSearchButtonClick);

@@ -231,7 +231,7 @@ export class AISearchClient {
       if (!response.body) {
         throw new Error('Response body is empty');
       }
-      const result: AISearchAPIResponse = await response.json();
+      const result = (await response.json()) as AISearchAPIResponse;
       if (result.success && result.result) {
         return result.result.chunks.map(
           (chunk) =>
@@ -496,6 +496,6 @@ export class AISearchClient {
    * Generate unique request ID
    */
   private generateRequestId(): string {
-    return `req-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    return `req-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
   }
 }

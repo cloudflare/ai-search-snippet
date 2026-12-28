@@ -3,7 +3,8 @@
  */
 
 import { AISearchClient } from '../api/ai-search.ts';
-import { interpolate, mergeTranslations, type Translations } from '../i18n/index.ts';
+import { interpolate, mergeTranslations } from '../i18n/index.ts';
+import type { Translations } from '../i18n/index.ts';
 import type { SearchResult, SearchSnippetProps } from '../types/index.ts';
 
 export { LOADING_MESSAGE_INTERVAL_MS, LOADING_MESSAGES } from './loading-messages.ts';
@@ -124,7 +125,7 @@ export function formatDate(timestamp: number): string {
  * Generate unique ID
  */
 export function generateId(prefix = 'id'): string {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
 /**

@@ -11,7 +11,10 @@ export function markdownToHtml(markdown: string): string {
   html = escapeHtml(html);
 
   // Process code blocks first (to protect from other transformations)
-  html = html.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+  html = html.replace(
+    /```([\s\S]*?)```/g,
+    (_, code: string) => `<pre><code>${code.trim()}</code></pre>`
+  );
 
   // Split into lines for block-level processing
   const lines = html.split('\n');
