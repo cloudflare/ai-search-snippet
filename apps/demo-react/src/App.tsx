@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
-import './App.css';
 import type {
   SearchBarSnippet,
   SearchModalSnippet,
   Translations,
 } from '@cloudflare/ai-search-snippet';
+import './App.css';
+import { useEffect, useRef } from 'react';
 
 // Partial translation map; omitted keys fall back to English defaults.
 const SPANISH_TRANSLATIONS: Translations = {
