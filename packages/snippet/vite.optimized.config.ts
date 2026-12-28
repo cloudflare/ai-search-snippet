@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+import { defineConfig } from 'vite-plus';
 
 const pkg = JSON.parse(
-  readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf-8')
+  readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8')
 ) as { version: string };
 
 export default defineConfig({
@@ -30,7 +30,7 @@ export default defineConfig({
       fileName: (_format, entryName) => `search-snippet.${entryName}.es.js`,
     },
     manifest: 'manifest.json',
-    minify: 'esbuild',
+    minify: true,
     outDir: 'dist',
     reportCompressedSize: true,
     rollupOptions: {

@@ -19,7 +19,7 @@ This document provides guidelines for AI coding agents working in this repositor
 │   └── demo-vue/          # Vue integration demo
 ├── pnpm-workspace.yaml    # Workspace configuration
 ├── tsconfig.base.json     # Shared TypeScript base config
-└── biome.json             # Shared linting/formatting config
+└── vite.config.ts         # Shared linting/formatting config (Vite+)
 ```
 
 ## Commands
@@ -29,7 +29,7 @@ This document provides guidelines for AI coding agents working in this repositor
 pnpm install                # Install all workspace dependencies
 pnpm run build              # Build all packages
 pnpm run lint               # Lint all packages
-pnpm run check              # Full Biome check with auto-fix (recommended)
+pnpm run check              # Format and lint with auto-fix (recommended)
 pnpm run typecheck          # Type check all packages
 pnpm run test               # Run all tests
 ```
@@ -55,24 +55,24 @@ pnpm --filter demo-vue run dev       # Start Vue demo dev server
 
 ### Code Quality
 ```bash
-pnpm run lint             # Run Biome linter
+pnpm run lint             # Run Oxlint
 pnpm run lint:fix         # Auto-fix lint issues
-pnpm run format           # Format code with Biome
+pnpm run format           # Format code with Oxfmt
 pnpm run format:check     # Check formatting without changes
-pnpm run check            # Full Biome check with auto-fix (recommended)
+pnpm run check            # Format and lint with auto-fix (recommended)
 pnpm run typecheck        # Type check all packages
 ```
 
 ### Testing
 ```bash
 pnpm run test                          # Run all tests across workspace
-pnpm --filter @cloudflare/ai-search-snippet exec vitest        # Run snippet tests
-pnpm --filter @cloudflare/ai-search-snippet exec vitest run    # Run tests once (CI mode)
+pnpm --filter @cloudflare/ai-search-snippet exec vp test watch  # Run snippet tests
+pnpm --filter @cloudflare/ai-search-snippet exec vp test run    # Run tests once (CI mode)
 ```
 
 ## Code Style
 
-### Formatting (Biome)
+### Formatting (Oxfmt)
 - **Indent:** 2 spaces
 - **Quotes:** Single quotes (`'string'`)
 - **Semicolons:** Always required

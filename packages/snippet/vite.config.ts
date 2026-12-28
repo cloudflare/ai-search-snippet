@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+import { defineConfig } from 'vite-plus';
 
 const pkg = JSON.parse(
-  readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf-8')
+  readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8')
 ) as { version: string };
 
 export default defineConfig({
@@ -27,7 +27,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Ensure CSS is inlined in JS
-        inlineDynamicImports: true,
+        codeSplitting: false,
         // Provide global names for UMD build
         globals: {},
         // Use named exports only
@@ -36,7 +36,7 @@ export default defineConfig({
     },
 
     target: 'es2020',
-    minify: 'esbuild',
+    minify: true,
     sourcemap: true,
     // Optimize bundle size
     reportCompressedSize: true,
