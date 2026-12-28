@@ -134,6 +134,14 @@ export default defineConfig({
         rules: { 'typescript/no-unsafe-argument': 'off' },
       },
       {
+        // Carried over from the demo's ESLint config; not in the preset.
+        files: ['apps/demo-react/**/*.{ts,tsx}'],
+        rules: {
+          'react/only-export-components': ['error', { allowConstantExport: true }],
+          'typescript/no-namespace': 'error',
+        },
+      },
+      {
         // Standard Vite entry file: `#root` is in index.html.
         files: ['apps/demo-react/src/main.tsx'],
         rules: { 'typescript/no-non-null-assertion': 'off' },
