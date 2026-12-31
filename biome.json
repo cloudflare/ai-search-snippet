@@ -35,6 +35,7 @@
       },
       "complexity": {
         "noAdjacentSpacesInRegex": "on",
+        "noArguments": "on",
         "noFlatMapIdentity": "on",
         "noImportantStyles": "on",
         "noStaticOnlyClass": "on",
@@ -86,6 +87,7 @@
         "noDuplicateCustomProperties": "on",
         "noDuplicateFontNames": "on",
         "noDuplicateJsxProps": "on",
+        "noDuplicateObjectKeys": "on",
         "noDuplicateProperties": "on",
         "noDuplicateSelectorsKeyframeBlock": "on",
         "noEmptyBlock": "on",
