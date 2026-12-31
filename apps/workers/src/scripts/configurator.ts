@@ -1,5 +1,5 @@
 import type { CssVarConfig, PropConfig, ThemeMode } from '../data/configurator.ts';
-import { CSS_VAR_CONFIGS, createPropConfigs, DEMO_API_URL } from '../data/configurator.ts';
+import { createPropConfigs, CSS_VAR_CONFIGS, DEMO_API_URL } from '../data/configurator.ts';
 import type { SnippetId } from '../data/snippets.ts';
 import { getSnippetTag } from '../data/snippets.ts';
 import { validateApiUrlParam } from '../lib/api-url-allowlist.ts';

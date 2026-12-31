@@ -6,6 +6,20 @@ export default defineConfig({
     singleQuote: true,
     trailingComma: 'es5',
     sortPackageJson: false,
+    // Same order as Biome. A blank line starts a new block.
+    sortImports: {
+      customGroups: [{ groupName: 'protocol', elementNamePattern: ['*:*', '*:*/**'] }],
+      groups: [
+        'protocol',
+        ['type-external', 'value-external'],
+        ['type-internal', 'value-internal', 'type-subpath', 'value-subpath'],
+        ['type-parent', 'value-parent'],
+        ['type-sibling', 'value-sibling', 'type-index', 'value-index'],
+        'unknown',
+      ],
+      newlinesBetween: false,
+      partitionByNewline: true,
+    },
     // Biome did not format these.
     ignorePatterns: ['**/*.{astro,html,md,vue,yaml,yml}'],
     overrides: [
@@ -30,7 +44,7 @@ export default defineConfig({
 
       // Carried over from the Biome recommended rules; not in the preset.
       // biome.json has the ones that Oxlint lacks or only partly covers.
-      'eslint/no-sequences': 'error',
+      'eslint/no-sequences': ['error', { allowInParentheses: false }],
       'unicorn/no-static-only-class': 'error',
       'eslint/no-useless-constructor': 'error',
       'react/jsx-no-useless-fragment': 'error',
@@ -74,7 +88,37 @@ export default defineConfig({
       'jsx-a11y/tabindex-no-positive': 'error',
       'jsx-a11y/img-redundant-alt': 'error',
       'jsx-a11y/no-redundant-roles': 'error',
-      'jsx-a11y/no-static-element-interactions': 'error',
+      'jsx-a11y/no-static-element-interactions': [
+        'error',
+        {
+          handlers: [
+            'onClick',
+            'onContextMenu',
+            'onDblClick',
+            'onDoubleClick',
+            'onDrag',
+            'onDragEnd',
+            'onDragEnter',
+            'onDragExit',
+            'onDragLeave',
+            'onDragOver',
+            'onDragStart',
+            'onDrop',
+            'onMouseDown',
+            'onMouseEnter',
+            'onMouseLeave',
+            'onMouseMove',
+            'onMouseOut',
+            'onMouseOver',
+            'onMouseUp',
+            'onKeyDown',
+            'onKeyPress',
+            'onKeyUp',
+            'onFocus',
+            'onBlur',
+          ],
+        },
+      ],
       'jsx-a11y/anchor-has-content': 'error',
       'jsx-a11y/aria-activedescendant-has-tabindex': 'error',
       'jsx-a11y/role-has-required-aria-props': 'error',
@@ -93,6 +137,16 @@ export default defineConfig({
       'jsx-a11y/aria-proptypes': 'error',
       'jsx-a11y/autocomplete-valid': 'error',
       'jsx-a11y/lang': 'error',
+      'eslint/array-callback-return': ['error', { checkForEach: true }],
+      'eslint/no-labels': ['error', { allowLoop: true }],
+      'unicorn/new-for-builtins': 'error',
+      'unicorn/no-this-assignment': 'error',
+      // Biome has no comment that allows a fallthrough.
+      'eslint/no-fallthrough': ['error', { commentPattern: '$^' }],
+      // Reports "use strict", which modules do not need.
+      'unicorn/prefer-module': 'error',
+      // Sorts the names inside the braces. Oxfmt sorts the declarations.
+      'eslint/sort-imports': ['error', { ignoreCase: true, ignoreDeclarationSort: true }],
       'eslint/no-use-before-define': [
         'error',
         { functions: false, classes: false, variables: false },
@@ -178,6 +232,7 @@ export default defineConfig({
           'eslint/no-import-assign': 'error',
           'eslint/no-new-native-nonconstructor': 'error',
           'eslint/no-obj-calls': 'error',
+          'eslint/no-redeclare': 'error',
           'eslint/no-setter-return': 'error',
           'eslint/no-this-before-super': 'error',
           'eslint/no-unreachable': 'error',

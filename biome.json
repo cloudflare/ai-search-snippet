@@ -12,12 +12,7 @@
     "enabled": false
   },
   "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
+    "enabled": false
   },
   "linter": {
     "enabled": true,
@@ -27,7 +22,6 @@
         "noAutofocus": "on",
         "noPositiveTabindex": "on",
         "noRedundantRoles": "on",
-        "noStaticElementInteractions": "on",
         "noSvgWithoutTitle": "on",
         "useAnchorContent": "on",
         "useAriaPropsForRole": "on",
@@ -37,20 +31,16 @@
         "useGenericFontNames": "on",
         "useHeadingContent": "on",
         "useSemanticElements": "on",
-        "useValidAnchor": "on",
         "useValidLang": "on"
       },
       "complexity": {
         "noAdjacentSpacesInRegex": "on",
-        "noCommaOperator": "on",
         "noFlatMapIdentity": "on",
         "noImportantStyles": "on",
         "noStaticOnlyClass": "on",
         "noThisInStatic": "on",
         "noUselessContinue": "on",
         "noUselessStringRaw": "on",
-        "noUselessSwitchCase": "on",
-        "noUselessThisAlias": "on",
         "noUselessUndefinedInitialization": "on",
         "useArrowFunction": "on",
         "useLiteralKeys": "on",
@@ -59,7 +49,6 @@
       },
       "correctness": {
         "noEmptyCharacterClassInRegex": "on",
-        "noInvalidBuiltinInstantiation": "on",
         "noInvalidConstructorSuper": "on",
         "noInvalidDirectionInLinearGradient": "on",
         "noInvalidGridAreas": "on",
@@ -93,30 +82,23 @@
       "suspicious": {
         "noAssignInExpressions": "on",
         "noCommentText": "on",
-        "noConfusingLabels": "on",
         "noDuplicateAtImportRules": "on",
         "noDuplicateCustomProperties": "on",
         "noDuplicateFontNames": "on",
         "noDuplicateJsxProps": "on",
-        "noDuplicateObjectKeys": "on",
-        "noDuplicateParameters": "on",
         "noDuplicateProperties": "on",
         "noDuplicateSelectorsKeyframeBlock": "on",
         "noEmptyBlock": "on",
-        "noFallthroughSwitchClause": "on",
         "noImplicitAnyLet": "on",
         "noImportantInKeyframe": "on",
         "noOctalEscape": "on",
-        "noRedeclare": "on",
-        "noRedundantUseStrict": "on",
         "noShadowRestrictedNames": "on",
         "noShorthandPropertyOverrides": "on",
         "noSuspiciousSemicolonInJsx": "on",
         "noUnknownAtRules": "on",
         "useAdjacentOverloadSignatures": "on",
         "useGetterReturn": "on",
-        "useGoogleFontDisplay": "on",
-        "useIterableCallbackReturn": "on"
+        "useGoogleFontDisplay": "on"
       }
     }
   },

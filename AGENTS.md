@@ -20,7 +20,7 @@ This document provides guidelines for AI coding agents working in this repositor
 ├── pnpm-workspace.yaml    # Workspace configuration
 ├── tsconfig.base.json     # Shared TypeScript base config
 ├── vite.config.ts         # Shared linting/formatting config (Vite+)
-└── biome.json             # Lint rules that Oxlint lacks, and import sorting
+└── biome.json             # Lint rules that Oxlint lacks
 ```
 
 ## Commands
