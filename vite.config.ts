@@ -5,7 +5,6 @@ export default defineConfig({
   fmt: {
     singleQuote: true,
     trailingComma: 'es5',
-    sortImports: { newlinesBetween: false, partitionByNewline: true },
     sortPackageJson: false,
     // Biome did not format these.
     ignorePatterns: ['**/*.{astro,html,md,vue,yaml,yml}'],
@@ -18,12 +17,17 @@ export default defineConfig({
     extends: [cloudflare],
     env: cloudflare.env,
     ignorePatterns: cloudflare.ignorePatterns,
+    jsPlugins: [
+      ...(cloudflare.jsPlugins ?? []),
+      { name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks' },
+    ],
     options: {
       // `pnpm run typecheck` and the app builds do this, including .astro and .vue files.
       typeCheck: false,
     },
     rules: {
       // Carried over from the Biome recommended rules; not in the preset.
+      // biome.json has the ones that Oxlint lacks or only partly covers.
       'eslint/no-sequences': 'error',
       'unicorn/no-static-only-class': 'error',
       'eslint/no-useless-constructor': 'error',
@@ -139,17 +143,58 @@ export default defineConfig({
         rules: {
           'react/only-export-components': ['error', { allowConstantExport: true }],
           'typescript/no-namespace': 'error',
+          // Oxlint has no version of the first three and reports fewer cases of the others.
+          'react-hooks-js/component-hook-factories': 'error',
+          'react-hooks-js/config': 'error',
+          'react-hooks-js/gating': 'error',
+          'react-hooks-js/preserve-manual-memoization': 'error',
+          'react-hooks-js/unsupported-syntax': 'error',
         },
-      },
-      {
-        // Standard Vite entry file: `#root` is in index.html.
-        files: ['apps/demo-react/src/main.tsx'],
-        rules: { 'typescript/no-non-null-assertion': 'off' },
       },
       {
         // Plain JavaScript that sorts strings.
         files: ['packages/snippet/scripts/build-cdn.mjs'],
         rules: { 'typescript/require-array-sort-compare': 'off' },
+      },
+      {
+        // Carried over from Biome. The preset turns these off for TypeScript or test
+        // files, so this comes last.
+        files: ['**/*'],
+        rules: {
+          'eslint/constructor-super': 'error',
+          'eslint/getter-return': 'error',
+          'eslint/no-class-assign': 'error',
+          'eslint/no-const-assign': 'error',
+          'eslint/no-dupe-class-members': 'error',
+          'eslint/no-dupe-keys': 'error',
+          'eslint/no-func-assign': 'error',
+          'eslint/no-import-assign': 'error',
+          'eslint/no-new-native-nonconstructor': 'error',
+          'eslint/no-obj-calls': 'error',
+          'eslint/no-setter-return': 'error',
+          'eslint/no-this-before-super': 'error',
+          'eslint/no-unreachable': 'error',
+          'eslint/no-unsafe-negation': 'error',
+          'eslint/no-with': 'error',
+          'eslint/no-unused-vars': [
+            'error',
+            { args: 'all', argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+          ],
+          'eslint/prefer-rest-params': 'error',
+          'typescript/no-explicit-any': 'error',
+          'typescript/no-non-null-assertion': 'error',
+          'unicorn/no-instanceof-array': 'error',
+        },
+      },
+      {
+        // The demo's ESLint config had no exception for names that start with `_`.
+        files: ['apps/demo-react/**/*.{ts,tsx}'],
+        rules: {
+          'eslint/no-unused-vars': [
+            'error',
+            { args: 'all', argsIgnorePattern: '^$', varsIgnorePattern: '^$' },
+          ],
+        },
       },
     ],
   },

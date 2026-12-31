@@ -1,0 +1,136 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.3/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": false
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "a11y": {
+        "noAutofocus": "on",
+        "noPositiveTabindex": "on",
+        "noRedundantRoles": "on",
+        "noStaticElementInteractions": "on",
+        "noSvgWithoutTitle": "on",
+        "useAnchorContent": "on",
+        "useAriaPropsForRole": "on",
+        "useAriaPropsSupportedByRole": "on",
+        "useButtonType": "on",
+        "useFocusableInteractive": "on",
+        "useGenericFontNames": "on",
+        "useHeadingContent": "on",
+        "useSemanticElements": "on",
+        "useValidAnchor": "on",
+        "useValidLang": "on"
+      },
+      "complexity": {
+        "noAdjacentSpacesInRegex": "on",
+        "noCommaOperator": "on",
+        "noFlatMapIdentity": "on",
+        "noImportantStyles": "on",
+        "noStaticOnlyClass": "on",
+        "noThisInStatic": "on",
+        "noUselessContinue": "on",
+        "noUselessStringRaw": "on",
+        "noUselessSwitchCase": "on",
+        "noUselessThisAlias": "on",
+        "noUselessUndefinedInitialization": "on",
+        "useArrowFunction": "on",
+        "useLiteralKeys": "on",
+        "useOptionalChain": "on",
+        "useSimpleNumberKeys": "on"
+      },
+      "correctness": {
+        "noEmptyCharacterClassInRegex": "on",
+        "noInvalidBuiltinInstantiation": "on",
+        "noInvalidConstructorSuper": "on",
+        "noInvalidDirectionInLinearGradient": "on",
+        "noInvalidGridAreas": "on",
+        "noInvalidPositionAtImportRule": "on",
+        "noMissingVarFunction": "on",
+        "noStringCaseMismatch": "on",
+        "noUnknownFunction": "on",
+        "noUnknownMediaFeatureName": "on",
+        "noUnknownProperty": "on",
+        "noUnknownPseudoClass": "on",
+        "noUnknownPseudoElement": "on",
+        "noUnknownTypeSelector": "on",
+        "noUnknownUnit": "on",
+        "noUnmatchableAnbSelector": "on",
+        "noUnreachable": "on",
+        "noUnusedFunctionParameters": "on",
+        "noUnusedImports": "on",
+        "noUnusedVariables": "on",
+        "noVoidElementsWithChildren": "on",
+        "noVoidTypeReturn": "on"
+      },
+      "performance": {
+        "noAccumulatingSpread": "on",
+        "noDynamicNamespaceImportAccess": "on"
+      },
+      "style": {
+        "noDescendingSpecificity": "on",
+        "useArrayLiterals": "on",
+        "useExportType": "on"
+      },
+      "suspicious": {
+        "noAssignInExpressions": "on",
+        "noCommentText": "on",
+        "noConfusingLabels": "on",
+        "noDuplicateAtImportRules": "on",
+        "noDuplicateCustomProperties": "on",
+        "noDuplicateFontNames": "on",
+        "noDuplicateJsxProps": "on",
+        "noDuplicateObjectKeys": "on",
+        "noDuplicateParameters": "on",
+        "noDuplicateProperties": "on",
+        "noDuplicateSelectorsKeyframeBlock": "on",
+        "noEmptyBlock": "on",
+        "noFallthroughSwitchClause": "on",
+        "noImplicitAnyLet": "on",
+        "noImportantInKeyframe": "on",
+        "noOctalEscape": "on",
+        "noRedeclare": "on",
+        "noRedundantUseStrict": "on",
+        "noShadowRestrictedNames": "on",
+        "noShorthandPropertyOverrides": "on",
+        "noSuspiciousSemicolonInJsx": "on",
+        "noUnknownAtRules": "on",
+        "useAdjacentOverloadSignatures": "on",
+        "useGetterReturn": "on",
+        "useGoogleFontDisplay": "on",
+        "useIterableCallbackReturn": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro", "**/*.vue"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConst": "on",
+            "useImportType": "on"
+          }
+        }
+      }
+    }
+  ]
+}

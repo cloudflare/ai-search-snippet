@@ -7,8 +7,8 @@
 import type { AISearchClient } from '../api/ai-search.ts';
 import { StatsClient } from '../api/stats.ts';
 import { POWERED_BY_BRANDING } from '../constants.ts';
-import { interpolate, mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
 import type { Translations } from '../i18n/index.ts';
+import { interpolate, mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
 import { modalStyles } from '../styles/modal.ts';
 import { baseStyles } from '../styles/theme.ts';
 import type { SearchRequestOptions, SearchResult, SearchSnippetProps } from '../types/index.ts';

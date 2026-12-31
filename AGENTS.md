@@ -19,7 +19,8 @@ This document provides guidelines for AI coding agents working in this repositor
 │   └── demo-vue/          # Vue integration demo
 ├── pnpm-workspace.yaml    # Workspace configuration
 ├── tsconfig.base.json     # Shared TypeScript base config
-└── vite.config.ts         # Shared linting/formatting config (Vite+)
+├── vite.config.ts         # Shared linting/formatting config (Vite+)
+└── biome.json             # Lint rules that Oxlint lacks, and import sorting
 ```
 
 ## Commands
@@ -29,7 +30,7 @@ This document provides guidelines for AI coding agents working in this repositor
 pnpm install                # Install all workspace dependencies
 pnpm run build              # Build all packages
 pnpm run lint               # Lint all packages
-pnpm run check              # Format and lint with auto-fix (recommended)
+pnpm run check              # Format, lint and sort imports with auto-fix (recommended)
 pnpm run typecheck          # Type check all packages
 pnpm run test               # Run all tests
 ```
@@ -55,11 +56,11 @@ pnpm --filter demo-vue run dev       # Start Vue demo dev server
 
 ### Code Quality
 ```bash
-pnpm run lint             # Run Oxlint
+pnpm run lint             # Run Oxlint, then Biome for the rules in biome.json
 pnpm run lint:fix         # Auto-fix lint issues
 pnpm run format           # Format code with Oxfmt
 pnpm run format:check     # Check formatting without changes
-pnpm run check            # Format and lint with auto-fix (recommended)
+pnpm run check            # Format, lint and sort imports with auto-fix (recommended)
 pnpm run typecheck        # Type check all packages
 ```
 

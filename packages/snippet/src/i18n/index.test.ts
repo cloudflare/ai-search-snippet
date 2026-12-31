@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { DEFAULT_TRANSLATIONS } from './defaults.ts';
-import { interpolate, mergeTranslations, parseTranslationsAttribute } from './index.ts';
 import type { Translations } from './index.ts';
+import { interpolate, mergeTranslations, parseTranslationsAttribute } from './index.ts';
 
 describe('mergeTranslations', () => {
   it('returns defaults when no overrides are provided', () => {

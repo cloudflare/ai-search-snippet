@@ -6,8 +6,8 @@
 
 import type { AISearchClient } from '../api/ai-search.ts';
 import { POWERED_BY_BRANDING } from '../constants.ts';
-import { mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
 import type { Translations } from '../i18n/index.ts';
+import { mergeTranslations, parseTranslationsAttribute } from '../i18n/index.ts';
 import { chatStyles } from '../styles/chat.ts';
 import { baseStyles } from '../styles/theme.ts';
 import type { SearchSnippetProps } from '../types/index.ts';

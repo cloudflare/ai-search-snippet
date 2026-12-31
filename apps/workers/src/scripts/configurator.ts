@@ -1,14 +1,14 @@
-import { CSS_VAR_CONFIGS, createPropConfigs, DEMO_API_URL } from '../data/configurator.ts';
 import type { CssVarConfig, PropConfig, ThemeMode } from '../data/configurator.ts';
-import { getSnippetTag } from '../data/snippets.ts';
+import { CSS_VAR_CONFIGS, createPropConfigs, DEMO_API_URL } from '../data/configurator.ts';
 import type { SnippetId } from '../data/snippets.ts';
+import { getSnippetTag } from '../data/snippets.ts';
 import { validateApiUrlParam } from '../lib/api-url-allowlist.ts';
+import type { CodeCssVarData, CodePropData } from '../lib/configurator-codegen.ts';
 import {
   generateHtmlCode,
   generateReactCode,
   generateVueCode,
 } from '../lib/configurator-codegen.ts';
-import type { CodeCssVarData, CodePropData } from '../lib/configurator-codegen.ts';
 import './register-snippets.ts';
 
 declare global {
