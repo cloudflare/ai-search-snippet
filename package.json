@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r run build",
-    "lint": "vp lint . && biome lint .",
-    "lint:fix": "vp lint --fix . && biome lint --write .",
-    "format": "vp fmt .",
-    "format:check": "vp fmt --check .",
-    "check": "biome check --fix . && vp check --fix .",
+    "lint": "vp lint && biome lint",
+    "lint:fix": "vp lint --fix && biome lint --write",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "check": "biome check --fix && vp check --fix",
     "test": "pnpm -r run test",
     "typecheck": "pnpm -r run typecheck"
   },

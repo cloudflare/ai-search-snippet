@@ -16,16 +16,18 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
-    ignorePatterns: cloudflare.ignorePatterns,
     jsPlugins: [
       ...(cloudflare.jsPlugins ?? []),
       { name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks' },
     ],
+    ignorePatterns: cloudflare.ignorePatterns,
     options: {
       // `pnpm run typecheck` and the app builds do this, including .astro and .vue files.
       typeCheck: false,
     },
     rules: {
+      'vite-plus/prefer-vite-plus-imports': 'error',
+
       // Carried over from the Biome recommended rules; not in the preset.
       // biome.json has the ones that Oxlint lacks or only partly covers.
       'eslint/no-sequences': 'error',
@@ -120,6 +122,11 @@ export default defineConfig({
         // `astro check` and `vue-tsc` report undefined names and know the compiler globals.
         files: ['**/*.{astro,vue}'],
         rules: { 'eslint/no-undef': 'off' },
+      },
+      {
+        // The demos show how to use the library in an ordinary Vite app.
+        files: ['apps/**'],
+        rules: { 'vite-plus/prefer-vite-plus-imports': 'off' },
       },
       {
         // CI lints before building the library, so its types do not resolve here.
