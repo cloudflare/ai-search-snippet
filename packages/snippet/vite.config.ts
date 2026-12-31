@@ -8,6 +8,15 @@ const pkg = JSON.parse(
 ) as { version: string };
 
 export default defineConfig({
+  run: {
+    tasks: {
+      // Cached, because the Workers site, the demos and `check` all need it first.
+      bundle: {
+        command: ['tsc --noEmit', 'vp build', 'vp build --config vite.optimized.config.ts'],
+        cache: { input: [{ auto: true }, '!dist/**', '!dist-cdn/**'] },
+      },
+    },
+  },
   define: {
     __SNIPPET_VERSION__: JSON.stringify(pkg.version),
   },

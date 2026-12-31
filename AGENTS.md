@@ -29,6 +29,7 @@ This document provides guidelines for AI coding agents working in this repositor
 ```bash
 pnpm install                # Install all workspace dependencies
 pnpm run build              # Build all packages
+pnpm run build:lib          # Build only the library (cached)
 pnpm run lint               # Lint all packages
 pnpm run check              # Format, lint and sort imports with auto-fix (recommended)
 pnpm run typecheck          # Type check all packages
@@ -239,4 +240,4 @@ apps/workers/
 5. **Type-only imports:** Use `import type` for interfaces/types
 6. **CSS variable prefix:** Always use `--search-snippet-` or `--chat-bubble-`
 7. **Workspace dependencies:** Use `workspace:*` for internal package references
-8. **Build order:** Library must build before apps that depend on it (`pnpm run build` handles this)
+8. **Build order:** Library must build before apps that depend on it (the root scripts do this; `pnpm run build:lib` builds only the library)

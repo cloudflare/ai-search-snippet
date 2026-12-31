@@ -50,11 +50,11 @@
   },
   "homepage": "https://github.com/cloudflare/ai-search-snippet#readme",
   "scripts": {
-    "build": "tsc --noEmit && vp build && vp build --config vite.optimized.config.ts",
-    "build:cdn": "pnpm run build && node ./scripts/build-cdn.mjs",
+    "build": "vp run bundle",
+    "build:cdn": "vp run build && node ./scripts/build-cdn.mjs",
     "test": "vp test run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "vp run build"
   },
   "private": false,
   "devDependencies": {

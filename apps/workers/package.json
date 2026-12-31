@@ -6,12 +6,12 @@
   "scripts": {
     "clean:wrangler": "node -e \"const fs=require('node:fs');['.wrangler/deploy','../../.wrangler/deploy'].forEach((path)=>{try{fs.rmSync(path,{recursive:true,force:true})}catch{}})\"",
     "dev": "astro dev",
-    "dev:worker": "pnpm run clean:wrangler && pnpm run build && wrangler dev",
-    "build": "pnpm --filter @cloudflare/ai-search-snippet run build && astro check && astro build",
-    "preview": "pnpm run clean:wrangler && pnpm run build && wrangler dev",
+    "dev:worker": "vp run clean:wrangler && vp run build && wrangler dev",
+    "build": "vp run @cloudflare/ai-search-snippet#build && astro check && astro build",
+    "preview": "vp run clean:wrangler && vp run build && wrangler dev",
     "preview:static": "astro preview",
-    "typecheck": "pnpm --filter @cloudflare/ai-search-snippet run build && astro check",
-    "deploy": "pnpm run build && wrangler deploy"
+    "typecheck": "vp run @cloudflare/ai-search-snippet#build && astro check",
+    "deploy": "vp run build && wrangler deploy"
   },
   "dependencies": {
     "@cloudflare/ai-search-snippet": "workspace:*"
