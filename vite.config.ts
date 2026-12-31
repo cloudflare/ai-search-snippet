@@ -35,10 +35,6 @@ export default defineConfig({
       { name: 'react-hooks-js', specifier: 'eslint-plugin-react-hooks' },
     ],
     ignorePatterns: cloudflare.ignorePatterns,
-    options: {
-      // `pnpm run typecheck` and the app builds do this, including .astro and .vue files.
-      typeCheck: false,
-    },
     rules: {
       'vite-plus/prefer-vite-plus-imports': 'error',
 
@@ -181,17 +177,6 @@ export default defineConfig({
         // The demos show how to use the library in an ordinary Vite app.
         files: ['apps/**'],
         rules: { 'vite-plus/prefer-vite-plus-imports': 'off' },
-      },
-      {
-        // CI lints before building the library, so its types do not resolve here.
-        // The type-aware linter cannot resolve .vue imports either.
-        files: ['apps/demo-*/**'],
-        rules: {
-          'typescript/no-unsafe-argument': 'off',
-          'typescript/no-unsafe-assignment': 'off',
-          'typescript/no-unsafe-call': 'off',
-          'typescript/no-unsafe-member-access': 'off',
-        },
       },
       {
         // Reads `error` from failed responses, which the response type does not declare.

@@ -31,8 +31,9 @@ pnpm install                # Install all workspace dependencies
 pnpm run build              # Build all packages
 pnpm run build:lib          # Build only the library (cached)
 pnpm run lint               # Lint all packages
-pnpm run check              # Format, lint and sort imports with auto-fix (recommended)
-pnpm run typecheck          # Type check all packages
+pnpm run check              # Check formatting, lint and types (recommended)
+pnpm run check:fix          # Same, and fix what can be fixed
+pnpm run typecheck          # Type check the library and the .astro files
 pnpm run test               # Run all tests
 ```
 
@@ -61,8 +62,9 @@ pnpm run lint             # Run Oxlint, then Biome for the rules in biome.json
 pnpm run lint:fix         # Auto-fix lint issues
 pnpm run format           # Format code with Oxfmt
 pnpm run format:check     # Check formatting without changes
-pnpm run check            # Format, lint and sort imports with auto-fix (recommended)
-pnpm run typecheck        # Type check all packages
+pnpm run check            # Check formatting, lint and types (recommended)
+pnpm run check:fix        # Same, and fix what can be fixed
+pnpm run typecheck        # Type check the library and the .astro files
 ```
 
 ### Testing

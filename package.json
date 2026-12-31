@@ -5,11 +5,12 @@
   "scripts": {
     "build": "vp run -r build",
     "build:lib": "vp run @cloudflare/ai-search-snippet#build",
-    "lint": "vp lint && biome lint",
-    "lint:fix": "vp lint --fix && biome lint --write",
+    "lint": "vp run build:lib && vp lint && biome lint",
+    "lint:fix": "vp run build:lib && vp lint --fix && biome lint --write",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
-    "check": "biome lint --write && vp check --fix",
+    "check": "vp run build:lib && vp check && biome lint",
+    "check:fix": "vp run build:lib && biome lint --write && vp check --fix",
     "test": "vp run -r test",
     "typecheck": "vp run -r typecheck"
   },
