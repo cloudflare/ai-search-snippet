@@ -39,7 +39,7 @@ export default defineConfig({
       'vite-plus/prefer-vite-plus-imports': 'error',
 
       // Carried over from the Biome recommended rules; not in the preset.
-      // biome.json has the ones that Oxlint lacks or only partly covers.
+      // Biome also runs all of its recommended rules, so some problems are reported twice.
       'eslint/no-sequences': ['error', { allowInParentheses: false }],
       'unicorn/no-static-only-class': 'error',
       'eslint/no-useless-constructor': 'error',

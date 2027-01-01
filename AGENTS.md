@@ -20,7 +20,7 @@ This document provides guidelines for AI coding agents working in this repositor
 ├── pnpm-workspace.yaml    # Workspace configuration
 ├── tsconfig.base.json     # Shared TypeScript base config
 ├── vite.config.ts         # Shared linting/formatting config (Vite+)
-└── biome.json             # Lint rules that Oxlint lacks
+└── biome.json             # Biome lint config (recommended rules)
 ```
 
 ## Commands
@@ -58,7 +58,7 @@ pnpm --filter demo-vue run dev       # Start Vue demo dev server
 
 ### Code Quality
 ```bash
-pnpm run lint             # Run Oxlint, then Biome for the rules in biome.json
+pnpm run lint             # Run Oxlint, then Biome's recommended rules
 pnpm run lint:fix         # Auto-fix lint issues
 pnpm run format           # Format code with Oxfmt
 pnpm run format:check     # Check formatting without changes

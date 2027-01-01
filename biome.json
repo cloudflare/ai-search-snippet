@@ -17,102 +17,15 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": false,
-      "a11y": {
-        "noAutofocus": "on",
-        "noPositiveTabindex": "on",
-        "noRedundantRoles": "on",
-        "noSvgWithoutTitle": "on",
-        "useAnchorContent": "on",
-        "useAriaPropsForRole": "on",
-        "useAriaPropsSupportedByRole": "on",
-        "useButtonType": "on",
-        "useFocusableInteractive": "on",
-        "useGenericFontNames": "on",
-        "useHeadingContent": "on",
-        "useSemanticElements": "on",
-        "useValidLang": "on"
-      },
-      "complexity": {
-        "noAdjacentSpacesInRegex": "on",
-        "noArguments": "on",
-        "noFlatMapIdentity": "on",
-        "noImportantStyles": "on",
-        "noStaticOnlyClass": "on",
-        "noThisInStatic": "on",
-        "noUselessContinue": "on",
-        "noUselessStringRaw": "on",
-        "noUselessUndefinedInitialization": "on",
-        "useArrowFunction": "on",
-        "useLiteralKeys": "on",
-        "useOptionalChain": "on",
-        "useSimpleNumberKeys": "on"
-      },
-      "correctness": {
-        "noEmptyCharacterClassInRegex": "on",
-        "noInvalidConstructorSuper": "on",
-        "noInvalidDirectionInLinearGradient": "on",
-        "noInvalidGridAreas": "on",
-        "noInvalidPositionAtImportRule": "on",
-        "noMissingVarFunction": "on",
-        "noStringCaseMismatch": "on",
-        "noUnknownFunction": "on",
-        "noUnknownMediaFeatureName": "on",
-        "noUnknownProperty": "on",
-        "noUnknownPseudoClass": "on",
-        "noUnknownPseudoElement": "on",
-        "noUnknownTypeSelector": "on",
-        "noUnknownUnit": "on",
-        "noUnmatchableAnbSelector": "on",
-        "noUnreachable": "on",
-        "noUnusedFunctionParameters": "on",
-        "noUnusedImports": "on",
-        "noUnusedVariables": "on",
-        "noVoidElementsWithChildren": "on",
-        "noVoidTypeReturn": "on"
-      },
-      "performance": {
-        "noAccumulatingSpread": "on",
-        "noDynamicNamespaceImportAccess": "on"
-      },
-      "style": {
-        "noDescendingSpecificity": "on",
-        "useArrayLiterals": "on",
-        "useExportType": "on"
-      },
-      "suspicious": {
-        "noAssignInExpressions": "on",
-        "noCommentText": "on",
-        "noDuplicateAtImportRules": "on",
-        "noDuplicateCustomProperties": "on",
-        "noDuplicateFontNames": "on",
-        "noDuplicateJsxProps": "on",
-        "noDuplicateObjectKeys": "on",
-        "noDuplicateProperties": "on",
-        "noDuplicateSelectorsKeyframeBlock": "on",
-        "noEmptyBlock": "on",
-        "noImplicitAnyLet": "on",
-        "noImportantInKeyframe": "on",
-        "noOctalEscape": "on",
-        "noShadowRestrictedNames": "on",
-        "noShorthandPropertyOverrides": "on",
-        "noSuspiciousSemicolonInJsx": "on",
-        "noUnknownAtRules": "on",
-        "useAdjacentOverloadSignatures": "on",
-        "useGetterReturn": "on",
-        "useGoogleFontDisplay": "on"
-      }
+      "recommended": true
     }
   },
   "overrides": [
     {
-      "includes": ["**/*.astro", "**/*.vue"],
+      "includes": ["packages/snippet/**"],
       "linter": {
-        "rules": {
-          "style": {
-            "useConst": "on",
-            "useImportType": "on"
-          }
+        "domains": {
+          "test": "recommended"
         }
       }
     }

@@ -38,8 +38,8 @@ export function sanitizeUrl(url: string | undefined | null): string {
   // sees the same input the browser would: remove ASCII tab / newline
   // from anywhere in the string (e.g. `java\tscript:`), then strip
   // leading + trailing ASCII whitespace and C0 control chars.
-  // oxlint-disable-next-line no-control-regex -- deliberate — strips the same C0 chars the URL parser strips before scheme matching.
-  const edgeWhitespaceRe = /^[\s\u0000-\u001f\u007f]+|[\s\u0000-\u001f\u007f]+$/g;
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: deliberate — strips the same C0 chars the URL parser strips before scheme matching.
+  const edgeWhitespaceRe = /^[\s\u0000-\u001f\u007f]+|[\s\u0000-\u001f\u007f]+$/g; // oxlint-disable-line no-control-regex -- See above.
   const stripped = url.replace(/[\t\n\r]/g, '').replace(edgeWhitespaceRe, '');
   if (stripped === '') return '';
 
