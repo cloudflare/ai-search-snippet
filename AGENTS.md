@@ -19,7 +19,8 @@ This document provides guidelines for AI coding agents working in this repositor
 │   └── demo-vue/          # Vue integration demo
 ├── pnpm-workspace.yaml    # Workspace configuration
 ├── tsconfig.base.json     # Shared TypeScript base config
-└── biome.json             # Shared linting/formatting config
+├── vite.config.ts         # Shared linting/formatting config (Vite+)
+└── biome.json             # Biome lint config (recommended rules)
 ```
 
 ## Commands
@@ -28,9 +29,11 @@ This document provides guidelines for AI coding agents working in this repositor
 ```bash
 pnpm install                # Install all workspace dependencies
 pnpm run build              # Build all packages
+pnpm run build:lib          # Build only the library (cached)
 pnpm run lint               # Lint all packages
-pnpm run check              # Full Biome check with auto-fix (recommended)
-pnpm run typecheck          # Type check all packages
+pnpm run check              # Check formatting, lint and types (recommended)
+pnpm run check:fix          # Same, and fix what can be fixed
+pnpm run typecheck          # Type check the library and the .astro files
 pnpm run test               # Run all tests
 ```
 
@@ -55,24 +58,25 @@ pnpm --filter demo-vue run dev       # Start Vue demo dev server
 
 ### Code Quality
 ```bash
-pnpm run lint             # Run Biome linter
+pnpm run lint             # Run Oxlint, then Biome's recommended rules
 pnpm run lint:fix         # Auto-fix lint issues
-pnpm run format           # Format code with Biome
+pnpm run format           # Format code with Oxfmt
 pnpm run format:check     # Check formatting without changes
-pnpm run check            # Full Biome check with auto-fix (recommended)
-pnpm run typecheck        # Type check all packages
+pnpm run check            # Check formatting, lint and types (recommended)
+pnpm run check:fix        # Same, and fix what can be fixed
+pnpm run typecheck        # Type check the library and the .astro files
 ```
 
 ### Testing
 ```bash
 pnpm run test                          # Run all tests across workspace
-pnpm --filter @cloudflare/ai-search-snippet exec vitest        # Run snippet tests
-pnpm --filter @cloudflare/ai-search-snippet exec vitest run    # Run tests once (CI mode)
+pnpm --filter @cloudflare/ai-search-snippet exec vp test watch  # Run snippet tests
+pnpm --filter @cloudflare/ai-search-snippet exec vp test run    # Run tests once (CI mode)
 ```
 
 ## Code Style
 
-### Formatting (Biome)
+### Formatting (Oxfmt)
 - **Indent:** 2 spaces
 - **Quotes:** Single quotes (`'string'`)
 - **Semicolons:** Always required
@@ -238,4 +242,4 @@ apps/workers/
 5. **Type-only imports:** Use `import type` for interfaces/types
 6. **CSS variable prefix:** Always use `--search-snippet-` or `--chat-bubble-`
 7. **Workspace dependencies:** Use `workspace:*` for internal package references
-8. **Build order:** Library must build before apps that depend on it (`pnpm run build` handles this)
+8. **Build order:** Library must build before apps that depend on it (the root scripts do this; `pnpm run build:lib` builds only the library)

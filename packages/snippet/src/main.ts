@@ -42,10 +42,9 @@ export type {
 
 // Auto-register all components when imported
 import './components/chat-bubble-snippet.ts';
-import './components/search-bar-snippet.ts';
+import { SearchBarSnippet } from './components/search-bar-snippet.ts';
 import './components/chat-page-snippet.ts';
 import './components/search-modal-snippet.ts';
 
 // Provide a default export for convenience
-import { SearchBarSnippet } from './components/search-bar-snippet.ts';
 export default SearchBarSnippet;

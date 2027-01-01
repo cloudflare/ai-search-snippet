@@ -3,21 +3,26 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm -r run build",
-    "lint": "biome lint .",
-    "lint:fix": "biome lint --write .",
-    "format": "biome format --write .",
-    "format:check": "biome format .",
-    "check": "biome check --fix .",
-    "test": "pnpm -r run test",
-    "typecheck": "pnpm -r run typecheck"
+    "build": "vp run -r build",
+    "build:lib": "vp run @cloudflare/ai-search-snippet#build",
+    "lint": "vp run build:lib && vp lint && biome lint",
+    "lint:fix": "vp run build:lib && vp lint --fix && biome lint --write",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "check": "vp run build:lib && vp check && biome lint",
+    "check:fix": "vp run build:lib && biome lint --write && vp check --fix",
+    "test": "vp run -r test",
+    "typecheck": "vp run -r typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.3",
-    "typescript": "~5.8.3"
+    "@cloudflare/oxlint-config": "0.4.0",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "typescript": "~5.8.3",
+    "vite-plus": "1.12.0"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "packageManager": "pnpm@10.12.1",
   "pnpm": {

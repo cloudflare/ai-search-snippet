@@ -181,8 +181,8 @@ export class StatsClient {
       headers: { 'Content-Type': 'application/json' },
       body,
       keepalive: true,
-    }).catch((e) => {
-      console.log(e);
+    }).catch((error: unknown) => {
+      console.log(error);
       /* intentionally ignored - analytics is best-effort */
     });
   }

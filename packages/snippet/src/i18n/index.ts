@@ -199,7 +199,7 @@ export function mergeTranslations(user?: Translations | null): Required<Translat
  * Unknown tokens are left untouched. Values are coerced to strings.
  */
 export function interpolate(template: string, vars: Record<string, string | number> = {}): string {
-  return template.replace(/\{(\w+)\}/g, (match, name) => {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => {
     if (Object.hasOwn(vars, name)) {
       return String(vars[name]);
     }
@@ -223,7 +223,7 @@ export function parseTranslationsAttribute(
     if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
       throw new Error('translations must be a JSON object');
     }
-    return parsed as Translations;
+    return parsed;
   } catch (error) {
     console.error(`${componentName}: invalid translations attribute`, error);
     return null;

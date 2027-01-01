@@ -124,14 +124,14 @@ export class ChatView {
     this.handleInputKeydown = (e: KeyboardEvent) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        this.handleSendMessage();
+        void this.handleSendMessage();
       }
     };
     this.inputElement.addEventListener('keydown', this.handleInputKeydown);
 
     // Send button click
     this.handleSendClick = () => {
-      this.handleSendMessage();
+      void this.handleSendMessage();
     };
     this.sendButton.addEventListener('click', this.handleSendClick);
   }

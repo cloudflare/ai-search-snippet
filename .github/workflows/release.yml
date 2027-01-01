@@ -26,17 +26,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "24"
-          cache: pnpm
+          run-install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
 
       - name: Validate release version
         env:
@@ -57,10 +54,10 @@ jobs:
           fi
 
       - name: Lint/format
-        run: pnpm run check
+        run: vp run check
 
       - name: Build library
-        run: pnpm --filter @cloudflare/ai-search-snippet run build
+        run: vp run @cloudflare/ai-search-snippet#build
 
       - name: Ensure tag exists (workflow_dispatch)
         if: ${{ github.event_name == 'workflow_dispatch' }}

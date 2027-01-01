@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { SearchResult } from '../types/index.ts';
 import {
   FAVORITE_RESULTS_STORAGE_KEY,

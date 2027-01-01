@@ -29,7 +29,9 @@ const {
           if (theme === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
           }
-        } catch (_error) {}
+        } catch {
+          // Storage can be blocked; keep the light theme.
+        }
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

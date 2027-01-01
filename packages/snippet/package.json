@@ -50,18 +50,17 @@
   },
   "homepage": "https://github.com/cloudflare/ai-search-snippet#readme",
   "scripts": {
-    "build": "tsc --noEmit && vite build && vite build --config vite.optimized.config.ts",
-    "build:cdn": "pnpm run build && node ./scripts/build-cdn.mjs",
-    "test": "vitest run",
+    "build": "vp run bundle",
+    "build:cdn": "vp run build && node ./scripts/build-cdn.mjs",
+    "test": "vp test run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "vp run build"
   },
   "private": false,
   "devDependencies": {
     "terser": "^5.49.0",
-    "vite": "^7.3.0",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^3.2.4"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0"
   },
   "engines": {
     "node": ">=16.0.0"

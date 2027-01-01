@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import type { ChatTypes } from '../types/index.ts';
 import { AISearchClient } from './ai-search.ts';
